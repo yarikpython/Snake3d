@@ -19,12 +19,13 @@ jobs:
           pip install buildozer cython==0.29.36 virtualenv
 
       - name: Build APK
+        env:
+          BUILDOZER_ALLOW_ROOT: 1
         run: |
-          yes | buildozer android debug
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: package
           path: bin/*.apk
-
